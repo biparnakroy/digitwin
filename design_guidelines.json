@@ -1,0 +1,131 @@
+{
+  "project_name": "The p-value Trap",
+  "theme": "dark",
+  "typography": {
+    "fonts": [
+      {
+        "role": "headings",
+        "family": "IBM Plex Mono",
+        "fallback": "monospace",
+        "installation": "npm install @fontsource/ibm-plex-mono"
+      },
+      {
+        "role": "body",
+        "family": "Manrope",
+        "fallback": "sans-serif",
+        "installation": "npm install @fontsource/manrope"
+      }
+    ],
+    "hierarchy": {
+      "H1": "text-4xl sm:text-5xl font-mono tracking-tighter text-zinc-100",
+      "H2": "text-2xl sm:text-3xl font-mono tracking-tight text-zinc-200",
+      "H3": "text-xl sm:text-2xl font-mono tracking-tight text-zinc-300",
+      "body": "text-base font-sans text-zinc-400 leading-relaxed",
+      "overline": "text-xs font-mono tracking-[0.2em] uppercase text-indigo-400",
+      "metric": "text-4xl font-mono tracking-tight text-white"
+    },
+    "rules": [
+      "NEVER center-align paragraphs; maintain strong left-alignment for reading flow.",
+      "Use tabular numbers (tabular-nums) for all statistical outputs and axis labels."
+    ]
+  },
+  "colors": {
+    "background": {
+      "base": "#09090b",
+      "surface": "#18181b",
+      "surface_hover": "#27272a"
+    },
+    "text": {
+      "primary": "#f4f4f5",
+      "secondary": "#a1a1aa",
+      "muted": "#71717a"
+    },
+    "accents": {
+      "primary": "#6366f1",
+      "primary_glow": "rgba(99, 102, 241, 0.2)",
+      "secondary": "#a855f7",
+      "secondary_glow": "rgba(168, 85, 247, 0.2)",
+      "accent": "#3b82f6"
+    },
+    "chart": {
+      "line_1": "#6366f1",
+      "line_2": "#a855f7",
+      "area_1": "url(#colorIndigo)",
+      "area_2": "url(#colorPurple)",
+      "grid": "#27272a"
+    },
+    "rules": [
+      "FORBIDDEN: Teal green or teal blue (#1B93A4) - use true Blues and Indigos instead.",
+      "FORBIDDEN: AI page color (#7351B7)",
+      "Always tint neutral greys slightly with blue to make them feel alive (zinc is perfect)."
+    ]
+  },
+  "visual_enhancers": {
+    "surfaces": "Use the 'Grid Borders (Technical)' look. Expose the skeleton. Remove soft shadows, use 1px solid borders (border-zinc-800).",
+    "glassmorphism": "For floating tooltips only: backdrop-blur-xl bg-zinc-950/80 border border-zinc-800/50.",
+    "borders": "Sharp edges. Use rounded-none or rounded-sm (2px). Never use rounded-lg or full.",
+    "textures": "Implement a subtle SVG noise overlay fixed to the background with opacity-20 pointer-events-none."
+  },
+  "grids": {
+    "strategy": "Mode B: High Density Grid. grid-cols-1 md:grid-cols-12 gap-px bg-zinc-800 (1px gaps to act as grid lines).",
+    "widget_ratios": {
+      "sidebar_controls": "col-span-full md:col-span-3 bg-zinc-950 p-6",
+      "main_chart": "col-span-full md:col-span-9 bg-zinc-950 p-6 min-h-[500px]",
+      "metric_card": "col-span-full md:col-span-4 bg-zinc-950 p-6"
+    }
+  },
+  "layouts": {
+    "structure": "A stark, technical layout. Fixed top header with border-b. Left sidebar for interactive sliders, massive center stage for the Recharts visualization.",
+    "navigation": "Tabs should be dense, rectangular, and use font-mono. Active state is border-b-2 border-indigo-500 text-white, inactive is text-zinc-500.",
+    "spacing": "Use generous internal padding (p-8) inside containers, but 1px grid gaps between them to create the technical border line."
+  },
+  "motion": {
+    "interactions": "Hover states should sharply change background colors (e.g. hover:bg-zinc-900) without soft fading.",
+    "transitions": "Use specific transitions: transition-colors duration-150. NEVER use transition-all.",
+    "charts": "Recharts should have animationDuration={500} to make live simulation sweeps feel kinetic and alive."
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets APCA standards. Focus states must be a sharp 2px solid outline ring-2 ring-indigo-500 ring-offset-2 ring-offset-zinc-950.",
+    "testing": "All interactive elements MUST include data-testid (e.g. data-testid=\"slider-sample-size\")."
+  },
+  "media": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5, use sparingly as technical indicators, not decorative."
+    }
+  },
+  "3d_libraries": {
+    "charts": "Recharts. Use responsive containers. Tooltips must be custom HTML components styled to match the dark technical theme.",
+    "math": "Use numpy/scipy concepts converted to JS. Libraries needed: jStat (for distributions/p-values) or basic JS math implementations for the Beta-Binomial conjugate prior sampling."
+  },
+  "component_name": {
+    "cards": "Do not use standard Shadcn cards. Use raw div with border-zinc-800 bg-zinc-950 p-6.",
+    "sliders": "Use Shadcn Slider, but customize to have a sharp square thumb (rounded-none) and an indigo track.",
+    "tabs": "Use Shadcn Tabs, customize to be cardless, border-b only."
+  },
+  "instructions_to_main_agent": [
+    "You are building 'The p-value Trap', an interactive statistical simulation app.",
+    "Use standard React with Vite or Next.js, and Recharts for all visualizations.",
+    "For math/statistics in JS, install `jstat` (npm install jstat) for precise p-value, t-test, and beta distribution calculations.",
+    "Tab 1 (Null): Simulate t-tests on identical groups. Show flat histogram. Use jStat.studentt.",
+    "Tab 2 (FPR vs N): Line chart showing alpha remains constant across N.",
+    "Tab 3 (Power vs N): Log-x scale line chart showing significance approaching 100% for tiny effect.",
+    "Tab 4 (Bayesian vs Frequentist): Compare classic z-test p-value vs Beta-Binomial posterior. Draw the Beta distributions using area charts with transparent fills.",
+    "Style the entire app like a command-center for a statistician: dark background (#09090b), monospace headers, sharp 1px borders, glowing electric blue/indigo data lines.",
+    "Make sure every simulation runs dynamically based on the slider inputs and updates the charts in real-time."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Do not converge toward generic outputs. Avoid the 'AI slop' aesthetic.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy and 1px sharp borders.",
+    "You MUST NOT apply universal transition (e.g., transition: all).",
+    "You MUST NOT center align the app container. No .App { text-align: center; }.",
+    "Always use modern button styles, specifically sharp (rounded-none) technical buttons for this app.",
+    "NEVER use AI assistant Emoji characters (🤖🧠💭💡🔮🎯) for icons.",
+    "Every interaction needs micro-animations - hover states and focus states.",
+    "Use 2-3x more spacing than feels comfortable inside the content blocks.",
+    "Use jStat for rigorous statistical calculations rather than writing raw statistical logic from scratch.",
+    "Prioritize using pre-existing components from src/components/ui when applicable, but strip away the soft rounded styling."
+  ]
+}
