@@ -1,0 +1,23 @@
+{
+  "summary": "Smoke-tested backend simulation endpoints and all 4 frontend tabs of 'The p-value Trap'. All backend endpoints return 200 with expected fields. All 4 tabs load with live NumPy/SciPy simulation data (not mocked). Charts render, sliders/inputs present, Calculate button works, collapsible sections expand. No console errors.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "POST /api/simulate/null-hypothesis => 200, significant_percentage=5.4% (near alpha=0.05)",
+    "POST /api/simulate/false-positive-rate => 200, returns sample_sizes + false_positive_rates arrays",
+    "POST /api/simulate/power-analysis => 200, returns sample_sizes + power_rates arrays",
+    "POST /api/simulate/bayesian-comparison => 200, returns p_value + bayesian_probability + posterior params",
+    "Tab 1 (P-values Under True Null): histogram renders, 5.4% significant at alpha=0.05, uniform p-value distribution visible, sliders for Simulations/Sample Size/Alpha present",
+    "Tab 2 (False Positive Rate vs N): line chart renders flat ~5% FPR across sample sizes with alpha reference line at 5.0%",
+    "Tab 3 (Significance vs Sample Size): classic S-curve visible from ~7% to ~100% power across 11 sample sizes on log scale (10 to 20000), Effect Size/Alpha/Simulations sliders present",
+    "Tab 4 (P-value vs Bayesian): dual Beta posterior curves render, Calculate button works, p-value 0.0765 shown, control/treatment visitor+conversion inputs work",
+    "All 4 tabs have 'What am I looking at?' collapsible sections that toggle",
+    "Dark theme with indigo/purple colors, IBM Plex Mono/Manrope typography rendering correctly",
+    "No JavaScript console or page errors detected"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Tab 3 takes ~10-15 seconds to load due to running simulations across 11 sample sizes up to N=20000; acceptable. All simulations verified as real (statistically sensible outputs), not mocked."
+}
